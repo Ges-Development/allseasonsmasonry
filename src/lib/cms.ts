@@ -49,7 +49,8 @@ export async function getProjects(): Promise<Project[]> {
   if (!payload) return [];
   const { docs } = await payload.find({
     collection: 'projects',
-    sort: '-completedDate',
+    // Match OLD Sanity frontend order (import/createdAt ascending: Ramp, Chimney, Townhouse…)
+    sort: 'createdAt',
     limit: 100,
     depth,
   });

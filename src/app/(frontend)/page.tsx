@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   getFeaturedFaqs,
-  getFeaturedTestimonials,
   getProjects,
   getServices,
   getSiteSettings,
@@ -10,21 +9,20 @@ import {
 } from '@/lib/cms';
 import { mediaAlt, mediaUrl } from '@/lib/media';
 import { FaqAccordion } from '@/components/FaqAccordion';
+import { CtaBand } from '@/components/CtaBand';
 import type { Media, Service } from '@/payload-types';
 
 export default async function HomePage() {
-  const [settings, services, projects, testimonials, faqs] = await Promise.all([
+  const [settings, services, projects, faqs] = await Promise.all([
     getSiteSettings(),
     getServices({ featured: true }),
     getProjects(),
-    getFeaturedTestimonials(),
     getFeaturedFaqs(),
   ]);
 
   const featuredServices = services.length ? services : await getServices();
   const recentProjects = projects.slice(0, 3);
   const name = settings?.businessName || 'All Seasons Masonry & Concrete';
-  const years = settings?.yearsInBusiness ?? 40;
   const areas = serviceAreaNames(settings);
 
   return (
@@ -81,8 +79,8 @@ export default async function HomePage() {
           <h2 className="text-3xl font-bold text-white mb-6">Why Homeowners Trust Us</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-gray-300">
             <div>
-              <p className="text-4xl font-bold text-brand-brick mb-1">{years}+</p>
-              <p>Years of combined experience</p>
+              <p className="text-4xl font-bold text-brand-brick mb-1">Est.</p>
+              <p>Experienced local masonry crew</p>
             </div>
             <div>
               <p className="text-4xl font-bold text-brand-brick mb-1">{Math.max(areas.length, 6)}+</p>
@@ -95,26 +93,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      {testimonials.length ? (
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-brand-stone">
-          <div className="max-w-7xl mx-auto">
-            <h2 className="text-3xl font-bold text-brand-charcoal text-center mb-12">What Our Customers Say</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {testimonials.map((t) => (
-                <div key={t.id} className="bg-white rounded-xl shadow-sm p-6">
-                  <div className="text-brand-brick mb-3" aria-label={`${t.rating || 5} out of 5 stars`}>
-                    {'★'.repeat(t.rating || 5)}
-                  </div>
-                  <p className="text-brand-charcoal-light italic mb-4 leading-relaxed">“{t.quote}”</p>
-                  <p className="text-brand-charcoal font-semibold">{t.authorName}</p>
-                  {t.location ? <p className="text-sm text-brand-charcoal-light">{t.location}</p> : null}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
@@ -168,18 +146,7 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-brand-charcoal">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Ready to Start Your Project?</h2>
-          <p className="text-gray-300 mb-8">Get a free, no-obligation quote from All Seasons Masonry.</p>
-          <Link
-            href="/contact"
-            className="inline-block bg-brand-brick text-white px-8 py-3 rounded-lg font-semibold hover:bg-brand-brick-dark transition-colors shadow-md"
-          >
-            Get a Free Quote
-          </Link>
-        </div>
-      </section>
+      <CtaBand />
     </div>
   );
 }

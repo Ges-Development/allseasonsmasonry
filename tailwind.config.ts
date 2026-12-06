@@ -6,12 +6,17 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          charcoal: '#1f2933',
-          'charcoal-light': '#323f4b',
-          brick: '#b4532a',
+          // Warm stone palette matching the previous Sanity frontend
+          charcoal: '#292524',
+          'charcoal-light': '#44403c',
+          brick: '#b5482a',
           'brick-dark': '#8f3f1f',
-          stone: '#e8e2d9',
+          stone: '#f5f1ec',
+          cream: '#faf7f3',
         },
+      },
+      fontFamily: {
+        sans: ['var(--font-geist-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
     },
   },

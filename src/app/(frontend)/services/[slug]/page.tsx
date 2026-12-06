@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getServiceBySlug, getServices } from '@/lib/cms';
 import { mediaAlt, mediaUrl } from '@/lib/media';
 import { RichText } from '@/components/RichText';
+import { CtaBand } from '@/components/CtaBand';
 import type { Media } from '@/payload-types';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -32,8 +33,8 @@ export default async function ServiceDetailPage({ params }: Props) {
 
   return (
     <article>
-      <section className="bg-brand-charcoal py-16 px-4">
-        <div className="max-w-4xl mx-auto">
+      <section className="bg-brand-charcoal py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto">
           <Link href="/services" className="text-brand-brick text-sm font-semibold">
             ← All Services
           </Link>
@@ -42,26 +43,20 @@ export default async function ServiceDetailPage({ params }: Props) {
         </div>
       </section>
       {url ? (
-        <div className="relative max-w-5xl mx-auto -mt-8 px-4 h-72 sm:h-96">
+        <div className="relative w-full h-[230px] bg-brand-stone">
           <Image
             src={url}
             alt={mediaAlt(typeof img === 'object' ? img : null, service.title)}
             fill
-            className="object-cover rounded-xl shadow-lg"
+            className="object-cover"
+            priority
           />
         </div>
       ) : null}
-      <div className="max-w-3xl mx-auto px-4 py-12">
+      <div className="max-w-3xl mx-auto px-4 py-12 bg-white">
         <RichText data={service.body} />
-        <div className="mt-10">
-          <Link
-            href="/contact"
-            className="inline-block bg-brand-brick text-white px-6 py-3 rounded-lg font-semibold hover:bg-brand-brick-dark"
-          >
-            Get a Free Quote
-          </Link>
-        </div>
       </div>
+      <CtaBand title={`Ready to Start Your ${service.title} Project?`} />
     </article>
   );
 }

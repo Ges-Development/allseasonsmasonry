@@ -27,39 +27,40 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) notFound();
-  const img = post.coverImage as Media | number | null | undefined;
+  const img = post.heroImage as Media | number | null | undefined;
   const url = mediaUrl(typeof img === 'object' ? img : null);
+  const date = post.publishedAt
+    ? new Date(post.publishedAt).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })
+    : null;
 
   return (
-    <article className="py-16 px-4">
-      <div className="max-w-3xl mx-auto">
-        <Link href="/blog" className="text-brand-brick text-sm font-semibold">
-          ← Blog
-        </Link>
-        {post.category ? (
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-brand-brick">{post.category}</p>
-        ) : null}
-        <h1 className="text-4xl font-bold text-brand-charcoal mt-2 mb-4">{post.title}</h1>
-        {post.publishedAt ? (
-          <p className="text-sm text-brand-charcoal-light mb-8">
-            {new Date(post.publishedAt).toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-              timeZone: 'America/New_York',
-            })}
-          </p>
-        ) : null}
-        {url ? (
-          <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden mb-10 bg-brand-stone">
-            <Image
-              src={url}
-              alt={mediaAlt(typeof img === 'object' ? img : null, post.title)}
-              fill
-              className="object-cover"
-            />
-          </div>
-        ) : null}
+    <article>
+      <section className="bg-brand-charcoal py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto">
+          <Link href="/blog" className="text-brand-brick text-sm font-semibold">
+            ← Blog
+          </Link>
+          <h1 className="text-4xl font-bold text-white mt-4">{post.title}</h1>
+          {date ? <p className="text-gray-400 mt-3 text-sm">{date}</p> : null}
+          {post.excerpt ? <p className="text-gray-300 mt-4 text-lg">{post.excerpt}</p> : null}
+        </div>
+      </section>
+      {url ? (
+        <div className="relative w-full h-[280px] bg-brand-stone">
+          <Image
+            src={url}
+            alt={mediaAlt(typeof img === 'object' ? img : null, post.title)}
+            fill
+            className="object-cover"
+            priority
+          />
+        </div>
+      ) : null}
+      <div className="max-w-3xl mx-auto px-4 py-12 bg-white">
         <RichText data={post.body} />
       </div>
     </article>
