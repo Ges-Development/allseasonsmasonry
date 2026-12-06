@@ -11,7 +11,7 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
-    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
+    "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate --forceAcceptWarning",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "ci": "if [ -n \"$DATABASE_URL\" ]; then npm run migrate; else echo 'DATABASE_URL not set - skipping migrations'; fi && npm run build"
   },
