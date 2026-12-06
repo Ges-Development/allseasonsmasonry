@@ -45,6 +45,8 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Schema changes go through migrations; never push from prod/CI.
+    push: false,
   }),
   sharp,
   plugins: [
