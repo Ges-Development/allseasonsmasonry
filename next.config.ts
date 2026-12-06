@@ -6,8 +6,6 @@ const nextConfig: NextConfig = {
     localPatterns: [{ pathname: '/**' }],
     remotePatterns: [
       { protocol: 'https', hostname: '*.public.blob.vercel-storage.com' },
-      // Temporary during content migration from Sanity CDN
-      { protocol: 'https', hostname: 'cdn.sanity.io' },
     ],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
