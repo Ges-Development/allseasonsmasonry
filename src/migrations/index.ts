@@ -1,7 +1,9 @@
-import type { MigrateDownArgs, MigrateUpArgs } from '@payloadcms/db-postgres';
+import * as migration_20261206_042612_initial from './20261206_042612_initial';
 
-export const migrations: {
-  up: (args: MigrateUpArgs) => Promise<void>;
-  down: (args: MigrateDownArgs) => Promise<void>;
-  name: string;
-}[] = [];
+export const migrations = [
+  {
+    up: migration_20261206_042612_initial.up,
+    down: migration_20261206_042612_initial.down,
+    name: '20261206_042612_initial'
+  },
+];
