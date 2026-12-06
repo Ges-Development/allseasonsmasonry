@@ -277,6 +277,10 @@ export interface Post {
   } | null;
   coverImage?: (number | null) | Media;
   category?: string | null;
+  /**
+   * Uncheck to hide this post from the public blog
+   */
+  published?: boolean | null;
   publishedAt: string;
   seo?: {
     /**
@@ -610,6 +614,7 @@ export interface PostsSelect<T extends boolean = true> {
   body?: T;
   coverImage?: T;
   category?: T;
+  published?: T;
   publishedAt?: T;
   seo?:
     | T

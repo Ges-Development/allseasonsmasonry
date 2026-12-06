@@ -74,6 +74,7 @@ export async function getPosts(): Promise<Post[]> {
   if (!payload) return [];
   const { docs } = await payload.find({
     collection: 'posts',
+    where: { published: { equals: true } },
     sort: '-publishedAt',
     limit: 100,
     depth,
@@ -86,7 +87,9 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
   if (!payload) return null;
   const { docs } = await payload.find({
     collection: 'posts',
-    where: { slug: { equals: slug } },
+    where: {
+      and: [{ slug: { equals: slug } }, { published: { equals: true } }],
+    },
     limit: 1,
     depth,
   });

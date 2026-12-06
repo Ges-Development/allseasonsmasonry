@@ -7,39 +7,48 @@ import { revalidateOnChange } from './hooks/revalidate';
 /** Sanity type: post (Blog Post). Legacy `blogPost` docs map here. */
 export const Posts: CollectionConfig = {
   slug: 'posts',
-  admin: {
-    useAsTitle: 'title',
-    defaultColumns: ['title', 'category', 'publishedAt', 'updatedAt'],
-  },
-  access: {
-    read: anyone,
-    create: isAdmin,
-    update: isAdmin,
-    delete: isAdmin,
-  },
-  hooks: revalidateOnChange((doc) =>
-    doc.slug ? ['/', '/blog', `/blog/${doc.slug}`] : ['/', '/blog'],
-  ),
-  fields: [
-    { name: 'title', type: 'text', required: true },
-    slugField('title'),
-    {
-      name: 'excerpt',
-      type: 'textarea',
-      maxLength: 200,
-      admin: { description: 'Keep under 200 characters' },
+    admin: {
+      useAsTitle: 'title',
+      defaultColumns: ['title', 'published', 'category', 'publishedAt', 'updatedAt'],
     },
-    { name: 'body', type: 'richText' },
-    { name: 'coverImage', type: 'upload', relationTo: 'media' },
-    { name: 'category', type: 'text', admin: { position: 'sidebar' } },
-    {
-      name: 'publishedAt',
-      type: 'date',
-      required: true,
-      admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } },
-      defaultValue: () => new Date().toISOString(),
+    access: {
+      read: anyone,
+      create: isAdmin,
+      update: isAdmin,
+      delete: isAdmin,
     },
-    seoField,
+    hooks: revalidateOnChange((doc) =>
+      doc.slug ? ['/', '/blog', `/blog/${doc.slug}`] : ['/', '/blog'],
+    ),
+    fields: [
+      { name: 'title', type: 'text', required: true },
+      slugField('title'),
+      {
+        name: 'excerpt',
+        type: 'textarea',
+        maxLength: 200,
+        admin: { description: 'Keep under 200 characters' },
+      },
+      { name: 'body', type: 'richText' },
+      { name: 'coverImage', type: 'upload', relationTo: 'media' },
+      { name: 'category', type: 'text', admin: { position: 'sidebar' } },
+      {
+        name: 'published',
+        type: 'checkbox',
+        defaultValue: true,
+        admin: {
+          position: 'sidebar',
+          description: 'Uncheck to hide this post from the public blog',
+        },
+      },
+      {
+        name: 'publishedAt',
+        type: 'date',
+        required: true,
+        admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } },
+        defaultValue: () => new Date().toISOString(),
+      },
+      seoField,
     {
       name: 'legacySanityId',
       type: 'text',
