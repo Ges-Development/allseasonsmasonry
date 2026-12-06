@@ -17,13 +17,14 @@ export default async function BlogPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post) => {
-              const img = post.heroImage as Media | number | null | undefined;
+              const img = post.coverImage as Media | number | null | undefined;
               const url = mediaUrl(typeof img === 'object' ? img : null);
               const date = post.publishedAt
                 ? new Date(post.publishedAt).toLocaleDateString('en-US', {
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric',
+                    timeZone: 'America/New_York',
                   })
                 : null;
               return (

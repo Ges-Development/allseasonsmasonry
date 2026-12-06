@@ -27,13 +27,14 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) notFound();
-  const img = post.heroImage as Media | number | null | undefined;
+  const img = post.coverImage as Media | number | null | undefined;
   const url = mediaUrl(typeof img === 'object' ? img : null);
   const date = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',
+        timeZone: 'America/New_York',
       })
     : null;
 

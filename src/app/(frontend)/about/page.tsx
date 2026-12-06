@@ -1,26 +1,33 @@
 import type { Metadata } from 'next';
-import { getAboutPage, getSiteSettings, serviceAreaNames } from '@/lib/cms';
+import { getSiteSettings, serviceAreaNames } from '@/lib/cms';
 import { RichText } from '@/components/RichText';
 import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
 
-export const metadata: Metadata = { title: 'About' };
+export const metadata: Metadata = {
+  title: 'About Us',
+  description:
+    'All Seasons Masonry is a local masonry and concrete contractor serving Ann Arbor and the surrounding area.',
+};
 
 export default async function AboutPage() {
-  const [about, settings] = await Promise.all([getAboutPage(), getSiteSettings()]);
+  const settings = await getSiteSettings();
+  const name = settings?.businessName || 'All Seasons Masonry & Concrete';
   const areas = serviceAreaNames(settings);
-  const businessName = settings?.businessName || 'All Seasons Masonry & Concrete';
-  const title = about?.title?.startsWith('About') ? about.title : `About ${businessName}`;
-  const subtitle =
-    about?.intro ||
-    'Family-owned masonry and concrete craftsmanship for Southeast Michigan homes and businesses.';
 
   return (
     <div>
-      <PageHero title={title} subtitle={subtitle} />
+      <PageHero title={`About ${name}`} subtitle={settings?.tagline} />
       <div className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-xl mx-auto prose prose-stone">
-          {about?.body ? <RichText data={about.body} /> : null}
+          {settings?.sisterCompanyBlurb ? (
+            <RichText data={settings.sisterCompanyBlurb} />
+          ) : (
+            <p className="leading-relaxed text-brand-charcoal">
+              This company is owned and managed by Brick and Concrete Construction LLC, a five-star reputable expert
+              masonry company for all of southeast Michigan.
+            </p>
+          )}
         </div>
       </div>
       {areas.length ? (

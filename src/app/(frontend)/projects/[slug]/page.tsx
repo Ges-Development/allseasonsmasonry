@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProjectBySlug, getProjects } from '@/lib/cms';
 import { mediaAlt, mediaUrl } from '@/lib/media';
-import { RichText } from '@/components/RichText';
 import { CtaBand } from '@/components/CtaBand';
 import type { Media } from '@/payload-types';
 
@@ -18,10 +17,7 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) return {};
-  return {
-    title: project.seo?.title || project.title,
-    description: project.seo?.description || project.summary || undefined,
-  };
+  return { title: project.title, description: project.description || undefined };
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
@@ -49,7 +45,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               </Link>
             ) : null}
           </div>
-          {project.summary ? <p className="text-gray-300 mt-4 text-lg">{project.summary}</p> : null}
+          {project.description ? <p className="text-gray-300 mt-4 text-lg">{project.description}</p> : null}
         </div>
       </section>
       {gallery[0] ? (
@@ -63,10 +59,9 @@ export default async function ProjectDetailPage({ params }: Props) {
           />
         </div>
       ) : null}
-      <div className="max-w-3xl mx-auto px-4 py-12 bg-white">
-        <RichText data={project.body} />
-        {gallery.length > 1 ? (
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {gallery.length > 1 ? (
+        <div className="max-w-3xl mx-auto px-4 py-12 bg-white">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {gallery.slice(1).map((img) => {
               const url = mediaUrl(img);
               if (!url) return null;
@@ -77,8 +72,10 @@ export default async function ProjectDetailPage({ params }: Props) {
               );
             })}
           </div>
-        ) : null}
-      </div>
+        </div>
+      ) : (
+        <div className="py-8 bg-white" />
+      )}
       <CtaBand />
     </article>
   );
