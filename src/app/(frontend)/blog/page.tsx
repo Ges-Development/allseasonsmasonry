@@ -12,7 +12,7 @@ export default async function BlogPage() {
   const posts = await getPosts();
   return (
     <div>
-      <PageHero title="Blog" subtitle="Tips, project notes, and masonry know-how from our crew." />
+      <PageHero title="Blog" subtitle="Tips, guides, and news from our crew." />
       <div className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

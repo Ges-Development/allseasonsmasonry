@@ -61,8 +61,10 @@ export default async function BlogPostPage({ params }: Props) {
           />
         </div>
       ) : null}
-      <div className="max-w-3xl mx-auto px-4 py-12 bg-white">
-        <RichText data={post.body} />
+      <div className="w-full bg-white">
+        <div className="max-w-3xl mx-auto px-4 py-12">
+          <RichText data={post.body} />
+        </div>
       </div>
     </article>
   );

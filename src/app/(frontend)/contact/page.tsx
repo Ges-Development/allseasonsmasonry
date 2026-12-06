@@ -21,7 +21,7 @@ export default async function ContactPage() {
         title="Get a Free Quote"
         subtitle="Tell us about your project and we'll get back to you shortly."
       />
-      <div className="py-16 px-4 sm:px-6 lg:px-8">
+      <div className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
           <ContactForm services={services} />
           <aside className="space-y-8">
@@ -31,7 +31,7 @@ export default async function ContactPage() {
                 {phone ? (
                   <li>
                     <span className="font-semibold text-brand-charcoal">Phone:</span>{' '}
-                    <a className="text-brand-brick font-medium" href={tel}>
+                    <a className="text-brand-charcoal-light hover:text-brand-brick" href={tel}>
                       {phone}
                     </a>
                   </li>

@@ -53,8 +53,10 @@ export default async function ServiceDetailPage({ params }: Props) {
           />
         </div>
       ) : null}
-      <div className="max-w-3xl mx-auto px-4 py-12 bg-white">
-        <RichText data={service.body} />
+      <div className="w-full bg-white">
+        <div className="max-w-3xl mx-auto px-4 py-12">
+          <RichText data={service.body} />
+        </div>
       </div>
       <CtaBand title={`Ready to Start Your ${service.title} Project?`} />
     </article>

@@ -19,7 +19,7 @@ export default async function AboutPage() {
     <div>
       <PageHero title={`About ${name}`} subtitle={settings?.tagline} />
       <div className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-xl mx-auto prose prose-stone">
+        <div className="max-w-xl mx-auto text-left prose prose-stone">
           {settings?.sisterCompanyBlurb ? (
             <RichText data={settings.sisterCompanyBlurb} />
           ) : (
@@ -34,7 +34,7 @@ export default async function AboutPage() {
         <section className="py-16 px-4 sm:px-6 lg:px-8 bg-brand-stone">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-2xl font-bold text-brand-charcoal mb-6">Where We Work</h2>
-            <p className="text-brand-charcoal-light leading-relaxed">{areas.join(' · ')}</p>
+            <p className="text-brand-charcoal-light leading-relaxed">{areas.join(', ')}</p>
           </div>
         </section>
       ) : null}

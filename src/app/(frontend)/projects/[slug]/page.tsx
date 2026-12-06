@@ -59,23 +59,25 @@ export default async function ProjectDetailPage({ params }: Props) {
           />
         </div>
       ) : null}
-      {gallery.length > 1 ? (
-        <div className="max-w-3xl mx-auto px-4 py-12 bg-white">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {gallery.slice(1).map((img) => {
-              const url = mediaUrl(img);
-              if (!url) return null;
-              return (
-                <div key={img.id} className="relative h-56 rounded-xl overflow-hidden bg-brand-stone">
-                  <Image src={url} alt={mediaAlt(img, project.title)} fill className="object-cover" />
-                </div>
-              );
-            })}
+      <div className="w-full bg-white">
+        {gallery.length > 1 ? (
+          <div className="max-w-3xl mx-auto px-4 py-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {gallery.slice(1).map((img) => {
+                const url = mediaUrl(img);
+                if (!url) return null;
+                return (
+                  <div key={img.id} className="relative h-56 rounded-xl overflow-hidden bg-brand-stone">
+                    <Image src={url} alt={mediaAlt(img, project.title)} fill className="object-cover" />
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      ) : (
-        <div className="py-8 bg-white" />
-      )}
+        ) : (
+          <div className="py-8" />
+        )}
+      </div>
       <CtaBand />
     </article>
   );
