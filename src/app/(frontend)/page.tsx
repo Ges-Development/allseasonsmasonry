@@ -88,7 +88,13 @@ export default async function HomePage() {
             </div>
             <div>
               <p className="text-4xl font-bold text-brand-brick mb-1">Local</p>
-              <p>All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan. All major credit cards accepted. Financing available.Backed by the reputation of Concrete Brick and Construction LLC</p>
+              <p>
+                All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan.{' '}
+                <span className="text-brand-brick font-semibold">
+                  All major credit cards accepted. Financing available.
+                </span>{' '}
+                Backed by the reputation of Concrete Brick and Construction LLC
+              </p>
             </div>
           </div>
         </div>
