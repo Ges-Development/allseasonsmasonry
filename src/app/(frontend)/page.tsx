@@ -30,7 +30,7 @@ export default async function HomePage() {
       <section className="bg-gradient-to-b from-brand-charcoal to-brand-charcoal-light py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6 leading-tight">
-            Masonry & Concrete Built to Last — {name}
+          All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan. All major credit cards accepted. Financing available. — {name}
           </h1>
           <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-8">
             {settings?.tagline ||
@@ -88,7 +88,7 @@ export default async function HomePage() {
             </div>
             <div>
               <p className="text-4xl font-bold text-brand-brick mb-1">Local</p>
-              <p>Backed by the reputation of Concrete Brick and Construction LLC</p>
+              <p>All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan. All major credit cards accepted. Financing available.Backed by the reputation of Concrete Brick and Construction LLC</p>
             </div>
           </div>
         </div>
