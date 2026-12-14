@@ -28,7 +28,8 @@ function renderNode(node: LexNode, key: number): React.ReactNode {
   const kids = (node.children || []).map((c, i) => renderNode(c, i));
   if (node.type === 'paragraph') return <p key={key}>{kids}</p>;
   if (node.type === 'heading') {
-    const Tag = (`h${node.tag || '2'}` as unknown) as keyof React.JSX.IntrinsicElements;
+    const level = String(node.tag || '2').replace(/[^0-9]/g, '') || '2';
+    const Tag = (`h${level}` as unknown) as keyof React.JSX.IntrinsicElements;
     return <Tag key={key} className="font-bold text-brand-charcoal">{kids}</Tag>;
   }
   if (node.type === 'list') {
