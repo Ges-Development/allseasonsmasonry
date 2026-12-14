@@ -1,0 +1,84 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getProjectBySlug, getProjects } from '@/lib/cms';
+import { mediaAlt, mediaUrl } from '@/lib/media';
+import { CtaBand } from '@/components/CtaBand';
+import type { Media } from '@/payload-types';
+
+type Props = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const projects = await getProjects();
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project) return {};
+  return { title: project.title, description: project.description || undefined };
+}
+
+export default async function ProjectDetailPage({ params }: Props) {
+  const { slug } = await params;
+  const project = await getProjectBySlug(slug);
+  if (!project) notFound();
+  const related = typeof project.service === 'object' ? project.service : null;
+  const gallery = (project.images || [])
+    .map((row) => (typeof row.image === 'object' ? (row.image as Media) : null))
+    .filter(Boolean) as Media[];
+
+  return (
+    <article>
+      <section className="bg-brand-charcoal py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto">
+          <Link href="/projects" className="text-brand-brick text-sm font-semibold">
+            ← All Projects
+          </Link>
+          <h1 className="text-4xl font-bold text-white mt-4">{project.title}</h1>
+          <div className="mt-3 flex flex-wrap gap-3 text-sm text-gray-300">
+            {project.location ? <span>{project.location}</span> : null}
+            {related ? (
+              <Link href={`/services/${related.slug}`} className="text-brand-brick font-semibold">
+                {related.title}
+              </Link>
+            ) : null}
+          </div>
+          {project.description ? <p className="text-gray-300 mt-4 text-lg">{project.description}</p> : null}
+        </div>
+      </section>
+      {gallery[0] ? (
+        <div className="relative w-full h-[280px] bg-brand-stone">
+          <Image
+            src={mediaUrl(gallery[0])!}
+            alt={mediaAlt(gallery[0], project.title)}
+            fill
+            className="object-cover"
+            priority
+          />
+        </div>
+      ) : null}
+      <div className="w-full bg-white">
+        {gallery.length > 1 ? (
+          <div className="max-w-3xl mx-auto px-4 py-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {gallery.slice(1).map((img) => {
+                const url = mediaUrl(img);
+                if (!url) return null;
+                return (
+                  <div key={img.id} className="relative h-56 rounded-xl overflow-hidden bg-brand-stone">
+                    <Image src={url} alt={mediaAlt(img, project.title)} fill className="object-cover" />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className="py-8" />
+        )}
+      </div>
+      <CtaBand />
+    </article>
+  );
+}

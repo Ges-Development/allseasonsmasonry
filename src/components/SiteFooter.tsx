@@ -1,0 +1,56 @@
+import Link from 'next/link';
+import type { SiteSetting } from '@/payload-types';
+import { serviceAreaNames } from '@/lib/cms';
+
+export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
+  const name = settings?.businessName || 'All Seasons Masonry & Concrete';
+  const areas = serviceAreaNames(settings);
+
+  return (
+    <footer className="bg-brand-charcoal text-gray-300 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div>
+          <h2 className="text-white font-bold text-lg mb-3">{name}</h2>
+          {settings?.tagline ? <p className="text-sm mb-4">{settings.tagline}</p> : null}
+          {settings?.phone ? (
+            <ul className="text-sm space-y-1">
+              <li>
+                <a href={`tel:${settings.phone.replace(/\D/g, '')}`} className="hover:text-brand-brick transition-colors">
+                  {settings.phone}
+                </a>
+              </li>
+            </ul>
+          ) : null}
+        </div>
+        <div>
+          <h2 className="text-white font-bold text-lg mb-3">Quick Links</h2>
+          <ul className="text-sm space-y-2">
+            {[
+              ['/services', 'Services'],
+              ['/projects', 'Projects'],
+              ['/blog', 'Blog'],
+              ['/about', 'About'],
+              ['/contact', 'Contact'],
+              ['/for-contractors', 'For Contractors'],
+            ].map(([href, label]) => (
+              <li key={href}>
+                <Link href={href} className="hover:text-brand-brick transition-colors">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-white font-bold text-lg mb-3">Service Areas</h2>
+          <p className="text-sm leading-relaxed">{areas.join(', ') || 'Southeast Michigan'}</p>
+        </div>
+      </div>
+      <div className="border-t border-brand-charcoal-light">
+        <p className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-xs text-gray-500">
+          © {new Date().getFullYear()} {name}. All rights reserved.
+        </p>
+      </div>
+    </footer>
+  );
+}
