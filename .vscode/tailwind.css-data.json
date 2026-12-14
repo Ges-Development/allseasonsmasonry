@@ -1,0 +1,21 @@
+{
+  "version": 1.1,
+  "atDirectives": [
+    {
+      "name": "@tailwind",
+      "description": "Insert Tailwind’s base, components, or utilities styles."
+    },
+    {
+      "name": "@apply",
+      "description": "Inline Tailwind utility classes into a custom rule."
+    },
+    {
+      "name": "@layer",
+      "description": "Assign custom styles to Tailwind’s base, components, or utilities layer."
+    },
+    {
+      "name": "@config",
+      "description": "Point Tailwind at a config file from CSS."
+    }
+  ]
+}
