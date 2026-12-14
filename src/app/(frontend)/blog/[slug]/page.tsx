@@ -56,6 +56,7 @@ export default async function BlogPostPage({ params }: Props) {
             src={url}
             alt={mediaAlt(typeof img === 'object' ? img : null, post.title)}
             fill
+            sizes="(max-width: 768px) 100vw, 100vw"
             className="object-cover"
             priority
           />

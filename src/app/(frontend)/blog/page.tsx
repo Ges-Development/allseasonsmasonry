@@ -39,6 +39,7 @@ export default async function BlogPage() {
                         src={url}
                         alt={mediaAlt(typeof img === 'object' ? img : null, post.title)}
                         fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         className="object-cover"
                       />
                     ) : null}

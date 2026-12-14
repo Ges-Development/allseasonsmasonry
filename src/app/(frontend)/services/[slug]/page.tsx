@@ -48,6 +48,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             src={url}
             alt={mediaAlt(typeof img === 'object' ? img : null, service.title)}
             fill
+            sizes="(max-width: 768px) 100vw, 100vw"
             className="object-cover"
             priority
           />

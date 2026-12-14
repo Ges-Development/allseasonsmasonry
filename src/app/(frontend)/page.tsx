@@ -30,11 +30,13 @@ export default async function HomePage() {
       <section className="bg-gradient-to-b from-brand-charcoal to-brand-charcoal-light py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6 leading-tight">
-          All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan. All major credit cards accepted. Financing available. — {name}
+            All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan. — {name}
           </h1>
-          <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-8">
-            {settings?.tagline ||
-              'All major credit cards accepted. Financing available.'}
+          {settings?.tagline ? (
+            <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-6">{settings.tagline}</p>
+          ) : null}
+          <p className="mx-auto mb-8 max-w-2xl rounded-xl bg-white px-6 py-4 text-2xl sm:text-3xl font-bold leading-snug text-brand-brick shadow-lg">
+            All major credit cards accepted. Financing available.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
@@ -89,7 +91,10 @@ export default async function HomePage() {
             <div>
               <p className="text-4xl font-bold text-brand-brick mb-1">Local</p>
               <p className="text-gray-300">
-                All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan. All major credit cards accepted. Financing available. Backed by the reputation of Concrete Brick and Construction LLC.
+                All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan. Backed by the reputation of Concrete Brick and Construction LLC.
+              </p>
+              <p className="mt-4 rounded-xl bg-white px-4 py-3 text-lg font-bold leading-snug text-brand-brick shadow-md">
+                All major credit cards accepted. Financing available.
               </p>
             </div>
           </div>
@@ -163,7 +168,7 @@ function ServiceCard({ service }: { service: Service }) {
     >
       <div className="relative h-48 w-full bg-brand-stone">
         {url ? (
-          <Image src={url} alt={mediaAlt(typeof img === 'object' ? img : null, service.title)} fill className="object-cover" />
+          <Image src={url} alt={mediaAlt(typeof img === 'object' ? img : null, service.title)} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover" />
         ) : null}
       </div>
       <div className="p-6">
