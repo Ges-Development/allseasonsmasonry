@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = settings?.defaultSeo?.title || settings?.businessName || 'All Seasons Masonry';
   const description =
     settings?.defaultSeo?.description ||
-    'All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan.';
+    'All Seasons Masonry specializes in masonry and concrete work across Southeast Michigan. All major credit cards accepted. Financing available.';
   return {
     title: { default: title, template: `%s | ${settings?.businessName || 'All Seasons Masonry'}` },
     description,
