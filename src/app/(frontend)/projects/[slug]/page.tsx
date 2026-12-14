@@ -54,6 +54,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             src={mediaUrl(gallery[0])!}
             alt={mediaAlt(gallery[0], project.title)}
             fill
+            sizes="(max-width: 768px) 100vw, 100vw"
             className="object-cover"
             priority
           />
@@ -68,7 +69,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 if (!url) return null;
                 return (
                   <div key={img.id} className="relative h-56 rounded-xl overflow-hidden bg-brand-stone">
-                    <Image src={url} alt={mediaAlt(img, project.title)} fill className="object-cover" />
+                    <Image src={url} alt={mediaAlt(img, project.title)} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover" />
                   </div>
                 );
               })}

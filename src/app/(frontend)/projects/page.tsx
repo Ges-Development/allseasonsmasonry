@@ -29,7 +29,7 @@ export default async function ProjectsPage() {
                 >
                   <div className="relative h-48 bg-brand-stone">
                     {url ? (
-                      <Image src={url} alt={mediaAlt(img, project.title)} fill className="object-cover" />
+                      <Image src={url} alt={mediaAlt(img, project.title)} fill sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw" className="object-cover" />
                     ) : null}
                   </div>
                   <div className="p-6">

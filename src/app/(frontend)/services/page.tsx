@@ -35,6 +35,7 @@ export default async function ServicesPage() {
                         src={url}
                         alt={mediaAlt(typeof img === 'object' ? img : null, service.title)}
                         fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         className="object-cover"
                       />
                     ) : null}
