@@ -18,26 +18,27 @@ export function pageSocialMetadata(opts: {
 }): Pick<Metadata, 'openGraph' | 'twitter'> {
   const media = asMedia(opts.image) || asMedia(opts.fallbackImage);
   const url = mediaUrl(media);
-  if (!url) return {};
-  const images = [
-    {
-      url,
-      alt: mediaAlt(media, opts.title),
-      ...(media?.width ? { width: media.width } : {}),
-      ...(media?.height ? { height: media.height } : {}),
-    },
-  ];
+  const images = url
+    ? [
+        {
+          url,
+          alt: mediaAlt(media, opts.title),
+          ...(media?.width ? { width: media.width } : {}),
+          ...(media?.height ? { height: media.height } : {}),
+        },
+      ]
+    : undefined;
   return {
     openGraph: {
       title: opts.title,
       description: opts.description,
-      images,
+      ...(images ? { images } : {}),
     },
     twitter: {
-      card: 'summary_large_image',
+      card: images ? 'summary_large_image' : 'summary',
       title: opts.title,
       description: opts.description,
-      images,
+      ...(images ? { images } : {}),
     },
   };
 }

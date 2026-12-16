@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { NotFound } from 'payload';
 import { getCms } from '@/lib/payload';
 import { clip, validEmail, validPhone } from '@/lib/public-form';
 import { clientKey, rateLimit } from '@/lib/rate-limit';
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'CMS not configured' }, { status: 503 });
   }
 
-  let contract: { status?: string | null } | null = null;
+  let contract: { status?: string | null };
   try {
     contract = await payload.findByID({
       collection: 'contracts',
@@ -45,10 +46,14 @@ export async function POST(request: Request) {
       depth: 0,
       overrideAccess: true,
     });
-  } catch {
-    contract = null;
+  } catch (error) {
+    if (error instanceof NotFound) {
+      return NextResponse.json({ error: 'That contract is not available' }, { status: 400 });
+    }
+    console.error('contract lookup failed', error);
+    return NextResponse.json({ error: 'Could not save your inquiry. Try again.' }, { status: 500 });
   }
-  if (!contract || contract.status !== 'available') {
+  if (contract.status !== 'available') {
     return NextResponse.json({ error: 'That contract is not available' }, { status: 400 });
   }
 
