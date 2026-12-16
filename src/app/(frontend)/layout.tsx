@@ -4,7 +4,9 @@ import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { CookieConsent } from '@/components/CookieConsent';
+import { siteUrl } from '@/lib/brand';
 import { getSiteSettings } from '@/lib/cms';
+import { pageSocialMetadata } from '@/lib/seo';
 
 const geistSans = Geist({
   subsets: ['latin'],
@@ -21,7 +23,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: title, template: `%s | ${settings?.businessName || 'All Seasons Masonry'}` },
     description,
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+    metadataBase: new URL(siteUrl),
+    ...pageSocialMetadata({
+      title,
+      description,
+      image: settings?.defaultSeo?.image,
+    }),
   };
 }
 

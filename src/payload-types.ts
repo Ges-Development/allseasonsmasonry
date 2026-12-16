@@ -831,7 +831,7 @@ export interface SiteSetting {
     | null;
   yearsInBusiness?: number | null;
   /**
-   * Trust copy referencing the established reputation via Concrete Brick and Construction LLC
+   * Trust copy referencing the established reputation via Brick and Concrete Construction LLC
    */
   sisterCompanyBlurb?: {
     root: {

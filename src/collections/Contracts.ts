@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload';
-import { anyone, isAdmin } from '@/access';
+import { availableContractOrLoggedIn, isAdmin } from '@/access';
 import { revalidateOnChange } from './hooks/revalidate';
 
 /** Sanity type: contract — overflow contracts for other masonry companies */
@@ -11,7 +11,7 @@ export const Contracts: CollectionConfig = {
     description: 'Overflow contracts/leads All Seasons Masonry lists for other masonry companies to buy',
   },
   access: {
-    read: anyone,
+    read: availableContractOrLoggedIn,
     create: isAdmin,
     update: isAdmin,
     delete: isAdmin,

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPostBySlug, getPosts } from '@/lib/cms';
 import { mediaAlt, mediaUrl } from '@/lib/media';
+import { pageSocialMetadata } from '@/lib/seo';
 import { RichText } from '@/components/RichText';
 import type { Media } from '@/payload-types';
 
@@ -17,9 +18,17 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return {};
+  const title = post.seo?.title || post.title;
+  const description = post.seo?.description || post.excerpt || undefined;
   return {
-    title: post.seo?.title || post.title,
-    description: post.seo?.description || post.excerpt || undefined,
+    title,
+    description,
+    ...pageSocialMetadata({
+      title,
+      description,
+      image: post.seo?.image,
+      fallbackImage: post.coverImage,
+    }),
   };
 }
 

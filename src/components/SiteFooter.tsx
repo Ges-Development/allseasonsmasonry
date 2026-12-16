@@ -1,10 +1,13 @@
 import Link from 'next/link';
 import type { SiteSetting } from '@/payload-types';
 import { serviceAreaNames } from '@/lib/cms';
+import { formatAddress, formatPhoneDisplay, phoneHref } from '@/lib/format';
 
 export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
   const name = settings?.businessName || 'All Seasons Masonry & Concrete';
   const areas = serviceAreaNames(settings);
+  const tel = phoneHref(settings?.phone);
+  const address = formatAddress(settings?.address);
 
   return (
     <footer className="bg-brand-charcoal text-gray-300 mt-auto">
@@ -12,15 +15,23 @@ export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
         <div>
           <h2 className="text-white font-bold text-lg mb-3">{name}</h2>
           {settings?.tagline ? <p className="text-sm mb-4">{settings.tagline}</p> : null}
-          {settings?.phone ? (
-            <ul className="text-sm space-y-1">
+          <ul className="text-sm space-y-1">
+            {tel ? (
               <li>
-                <a href={`tel:${settings.phone.replace(/\D/g, '')}`} className="hover:text-brand-brick transition-colors">
-                  {settings.phone}
+                <a href={tel} className="hover:text-brand-brick transition-colors">
+                  {formatPhoneDisplay(settings?.phone)}
                 </a>
               </li>
-            </ul>
-          ) : null}
+            ) : null}
+            {settings?.email ? (
+              <li>
+                <a href={`mailto:${settings.email}`} className="hover:text-brand-brick transition-colors">
+                  {settings.email}
+                </a>
+              </li>
+            ) : null}
+            {address ? <li>{address}</li> : null}
+          </ul>
         </div>
         <div>
           <h2 className="text-white font-bold text-lg mb-3">Quick Links</h2>

@@ -3,6 +3,7 @@ import { getSiteSettings, serviceAreaNames } from '@/lib/cms';
 import { RichText } from '@/components/RichText';
 import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
+import { SISTER_COMPANY_NAME } from '@/lib/brand';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -24,7 +25,7 @@ export default async function AboutPage() {
             <RichText data={settings.sisterCompanyBlurb} />
           ) : (
             <p className="leading-relaxed text-brand-charcoal">
-              This company is owned and managed by Brick and Concrete Construction LLC, a five-star reputable expert
+              This company is owned and managed by {SISTER_COMPANY_NAME}, a five-star reputable expert
               masonry company for all of southeast Michigan.
             </p>
           )}

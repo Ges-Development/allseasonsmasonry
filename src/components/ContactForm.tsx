@@ -16,6 +16,11 @@ export function ContactForm({ services }: { services: Service[] }) {
     setError('');
     const form = new FormData(e.currentTarget);
     const body = Object.fromEntries(form.entries());
+    if (!String(body.email || '').trim() && !String(body.phone || '').trim()) {
+      setStatus('error');
+      setError('Email or phone is required');
+      return;
+    }
     try {
       const res = await fetch('/api/leads', {
         method: 'POST',
@@ -39,6 +44,7 @@ export function ContactForm({ services }: { services: Service[] }) {
         </label>
         <input id="name" name="name" required className={fieldClass} />
       </div>
+      <p className="text-xs text-brand-charcoal-light">Email or phone is required so we can reach you.</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-bold text-brand-charcoal mb-1" htmlFor="email">
