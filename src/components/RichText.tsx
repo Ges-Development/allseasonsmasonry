@@ -70,12 +70,9 @@ async function resolveInternalHrefs(nodes: LexNode[]): Promise<Map<string, strin
     const value = node.fields.doc?.value;
     if (!relationTo || !(relationTo in publicPaths)) return;
     const collection = relationTo as CollectionSlug;
-    const slug = value && typeof value === 'object' ? value.slug : null;
     const id = value && typeof value === 'object' ? value.id : value;
-    if (slug && id != null) {
-      hrefs.set(`${collection}:${id}`, publicPaths[collection]!(slug));
-      return;
-    }
+    // Always look the document up. A populated slug can belong to an unpublished post,
+    // and local API reads bypass access control unless this query enforces it.
     if (typeof id === 'number' || typeof id === 'string') {
       const ids = missing.get(collection) || new Set();
       ids.add(id);
@@ -89,9 +86,10 @@ async function resolveInternalHrefs(nodes: LexNode[]): Promise<Map<string, strin
 
   await Promise.all(
     [...missing.entries()].map(async ([collection, ids]) => {
+      const idFilter = { id: { in: [...ids] } };
       const { docs } = await payload.find({
         collection,
-        where: { id: { in: [...ids] } },
+        where: collection === 'posts' ? { and: [idFilter, { published: { equals: true } }] } : idFilter,
         depth: 0,
         limit: ids.size,
         overrideAccess: false,
