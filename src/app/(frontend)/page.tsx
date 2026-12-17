@@ -8,7 +8,8 @@ import {
   getSiteSettings,
   serviceAreaNames,
 } from '@/lib/cms';
-import { SISTER_COMPANY_NAME } from '@/lib/brand';
+import { companyPhone, SISTER_COMPANY_NAME } from '@/lib/brand';
+import { formatPhoneDisplay, phoneHref } from '@/lib/format';
 import { mediaAlt, mediaUrl } from '@/lib/media';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { CtaBand } from '@/components/CtaBand';
@@ -32,7 +33,13 @@ export default async function HomePage() {
     <div>
       <section className="bg-gradient-to-b from-brand-charcoal to-brand-charcoal-light py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl font-bold text-white mb-6 leading-tight">{name}</h1>
+          <h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight">{name}</h1>
+          <a
+            href={phoneHref(companyPhone)}
+            className="mt-3 mb-6 inline-block text-2xl sm:text-3xl font-bold text-white hover:text-brand-brick"
+          >
+            {formatPhoneDisplay(companyPhone)}
+          </a>
           {settings?.tagline ? (
             <p className="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-6">{settings.tagline}</p>
           ) : null}

@@ -16,7 +16,7 @@ export function MobileNav({ items }: { items: { href: string; label: string; acc
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         className="inline-flex items-center justify-center rounded-lg border border-white/20 px-3 py-2 text-sm font-semibold text-white"

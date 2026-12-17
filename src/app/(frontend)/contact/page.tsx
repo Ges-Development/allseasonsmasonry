@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getServices, getSiteSettings, serviceAreaNames } from '@/lib/cms';
 import { ContactForm } from '@/components/ContactForm';
 import { PageHero } from '@/components/PageHero';
+import { companyPhone } from '@/lib/brand';
 import { formatAddress, formatPhoneDisplay, phoneHref } from '@/lib/format';
 
 export const metadata: Metadata = {
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
 export default async function ContactPage() {
   const [settings, services] = await Promise.all([getSiteSettings(), getServices()]);
   const areas = serviceAreaNames(settings);
-  const phone = formatPhoneDisplay(settings?.phone);
-  const tel = phoneHref(settings?.phone);
+  const phone = formatPhoneDisplay(companyPhone);
+  const tel = phoneHref(companyPhone);
   const email = settings?.email?.trim();
   const address = formatAddress(settings?.address);
 

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Media, SiteSetting } from '@/payload-types';
-import { companyLogo } from '@/lib/brand';
+import { companyLogo, companyPhone } from '@/lib/brand';
 import { serviceAreaNames } from '@/lib/cms';
 import { mediaAlt, mediaUrl } from '@/lib/media';
 import { formatAddress, formatPhoneDisplay, phoneHref } from '@/lib/format';
@@ -9,7 +9,7 @@ import { formatAddress, formatPhoneDisplay, phoneHref } from '@/lib/format';
 export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
   const name = settings?.businessName || 'All Seasons Masonry & Concrete';
   const areas = serviceAreaNames(settings);
-  const tel = phoneHref(settings?.phone);
+  const tel = phoneHref(companyPhone);
   const address = formatAddress(settings?.address);
   const logo = typeof settings?.logo === 'object' ? (settings.logo as Media) : null;
   const logoUrl = mediaUrl(logo);
@@ -25,16 +25,12 @@ export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
             height={logo?.height || companyLogo.height}
             className="mb-4 h-28 w-auto rounded-lg"
           />
-          <h2 className="text-white font-bold text-lg mb-3">{name}</h2>
+          <h2 className="text-white font-bold text-lg">{name}</h2>
+          <a href={tel} className="mt-1 mb-3 inline-block font-semibold text-white hover:text-brand-brick transition-colors">
+            {formatPhoneDisplay(companyPhone)}
+          </a>
           {settings?.tagline ? <p className="text-sm mb-4">{settings.tagline}</p> : null}
           <ul className="text-sm space-y-1">
-            {tel ? (
-              <li>
-                <a href={tel} className="hover:text-brand-brick transition-colors">
-                  {formatPhoneDisplay(settings?.phone)}
-                </a>
-              </li>
-            ) : null}
             {settings?.email ? (
               <li>
                 <a href={`mailto:${settings.email}`} className="hover:text-brand-brick transition-colors">

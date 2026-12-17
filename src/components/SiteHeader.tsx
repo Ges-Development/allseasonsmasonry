@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Media, SiteSetting } from '@/payload-types';
-import { companyLogo } from '@/lib/brand';
+import { companyLogo, companyPhone } from '@/lib/brand';
+import { formatPhoneDisplay, phoneHref } from '@/lib/format';
 import { mediaUrl } from '@/lib/media';
 import { MobileNav } from './MobileNav';
 
@@ -25,23 +26,31 @@ export function SiteHeader({ settings }: { settings: SiteSetting | null }) {
     <header className="relative bg-brand-charcoal shadow-md border-b-4 border-brand-brick sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
         <div className="flex justify-between items-center gap-4">
-          <Link href="/" className="min-w-0 flex items-center gap-3">
-            <Image
-              src={logoUrl || companyLogo.src}
-              alt=""
-              width={logo?.width || companyLogo.width}
-              height={logo?.height || companyLogo.height}
-              priority
-              className="h-16 w-auto shrink-0 rounded-lg sm:h-20"
-            />
-            <span className="min-w-0">
-              <span className="block text-xl font-bold text-white truncate max-lg:sr-only">{name}</span>
-              {tagline ? (
-                <p className="mt-1 hidden text-sm text-gray-300 line-clamp-2 lg:block">{tagline}</p>
-              ) : null}
-            </span>
-          </Link>
-          <nav className="hidden md:flex items-center gap-6" aria-label="Primary">
+          <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5">
+            <Link href="/" className="col-span-2 grid grid-cols-subgrid items-center gap-x-3">
+              <Image
+                src={logoUrl || companyLogo.src}
+                alt=""
+                width={logo?.width || companyLogo.width}
+                height={logo?.height || companyLogo.height}
+                priority
+                className="h-16 w-auto shrink-0 rounded-lg sm:h-20"
+              />
+              <span className="min-w-0 text-sm font-bold leading-tight text-white sm:text-lg lg:text-xl">
+                {name}
+              </span>
+            </Link>
+            <a
+              href={phoneHref(companyPhone)}
+              className="col-start-2 whitespace-nowrap text-sm font-semibold text-white hover:text-brand-brick sm:text-base"
+            >
+              {formatPhoneDisplay(companyPhone)}
+            </a>
+            {tagline ? (
+              <p className="col-start-2 mt-1 hidden text-sm text-gray-300 line-clamp-2 xl:block">{tagline}</p>
+            ) : null}
+          </div>
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-6" aria-label="Primary">
             {nav.map((item) =>
               item.accent ? (
                 <Link

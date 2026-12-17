@@ -8,4 +8,7 @@ export const companyLogo = {
   height: 519,
 } as const;
 
+/** Published company phone. Shown under the business name. */
+export const companyPhone = '7347285244';
+
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://allseasonsmasonry.com';
