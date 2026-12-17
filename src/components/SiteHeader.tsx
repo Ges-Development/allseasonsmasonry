@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Media, SiteSetting } from '@/payload-types';
 import { companyLogo } from '@/lib/brand';
-import { mediaAlt, mediaUrl } from '@/lib/media';
+import { mediaUrl } from '@/lib/media';
 import { MobileNav } from './MobileNav';
 
 const nav = [
@@ -28,16 +28,16 @@ export function SiteHeader({ settings }: { settings: SiteSetting | null }) {
           <Link href="/" className="min-w-0 flex items-center gap-3">
             <Image
               src={logoUrl || companyLogo.src}
-              alt={logo ? mediaAlt(logo, name) : name}
+              alt=""
               width={logo?.width || companyLogo.width}
               height={logo?.height || companyLogo.height}
               priority
               className="h-16 w-auto shrink-0 rounded-lg sm:h-20"
             />
-            <span className="min-w-0 hidden lg:block">
-              <span className="block text-xl font-bold text-white truncate">{name}</span>
+            <span className="min-w-0">
+              <span className="block text-xl font-bold text-white truncate max-lg:sr-only">{name}</span>
               {tagline ? (
-                <p className="text-sm text-gray-300 mt-1 hidden sm:block line-clamp-2">{tagline}</p>
+                <p className="mt-1 hidden text-sm text-gray-300 line-clamp-2 lg:block">{tagline}</p>
               ) : null}
             </span>
           </Link>
