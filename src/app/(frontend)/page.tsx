@@ -71,7 +71,7 @@ export default async function HomePage() {
               View All →
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-6 rounded-[28px] border-[9px] bg-[#130505] p-[19px] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 rounded-[28px] border-[9px] bg-[#1F1C1C] p-[19px] sm:grid-cols-2 lg:grid-cols-3">
             {featuredServices.map((service) => (
               <ServiceCard key={service.id} service={service} />
             ))}
@@ -118,7 +118,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="rounded-[7px] border-[9px] border-[#2a303b] bg-[#8e7979] px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex justify-between items-center mb-8">
             <h2 className="text-3xl font-bold text-brand-charcoal">Recent Projects</h2>
