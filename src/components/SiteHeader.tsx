@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Media, SiteSetting } from '@/payload-types';
+import { companyLogo } from '@/lib/brand';
 import { mediaAlt, mediaUrl } from '@/lib/media';
 import { MobileNav } from './MobileNav';
 
@@ -22,20 +23,19 @@ export function SiteHeader({ settings }: { settings: SiteSetting | null }) {
 
   return (
     <header className="relative bg-brand-charcoal shadow-md border-b-4 border-brand-brick sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
         <div className="flex justify-between items-center gap-4">
           <Link href="/" className="min-w-0 flex items-center gap-3">
-            {logoUrl ? (
-              <Image
-                src={logoUrl}
-                alt={mediaAlt(logo, name)}
-                width={48}
-                height={48}
-                className="h-12 w-12 shrink-0 rounded object-cover"
-              />
-            ) : null}
-            <span className="min-w-0">
-              <span className="block text-2xl sm:text-3xl font-bold text-white truncate">{name}</span>
+            <Image
+              src={logoUrl || companyLogo.src}
+              alt={logo ? mediaAlt(logo, name) : name}
+              width={logo?.width || companyLogo.width}
+              height={logo?.height || companyLogo.height}
+              priority
+              className="h-16 w-auto shrink-0 rounded-lg sm:h-20"
+            />
+            <span className="min-w-0 hidden lg:block">
+              <span className="block text-xl font-bold text-white truncate">{name}</span>
               {tagline ? (
                 <p className="text-sm text-gray-300 mt-1 hidden sm:block line-clamp-2">{tagline}</p>
               ) : null}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { Media } from '@/payload-types';
+import { companyLogo } from './brand';
 import { mediaAlt, mediaUrl } from './media';
 
 type MaybeMedia = number | Media | null | undefined;
@@ -27,7 +28,7 @@ export function pageSocialMetadata(opts: {
           ...(media?.height ? { height: media.height } : {}),
         },
       ]
-    : undefined;
+    : [{ url: companyLogo.src, alt: opts.title, width: companyLogo.width, height: companyLogo.height }];
   return {
     openGraph: {
       title: opts.title,
