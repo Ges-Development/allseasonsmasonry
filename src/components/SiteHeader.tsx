@@ -24,8 +24,8 @@ export function SiteHeader({ settings }: { settings: SiteSetting | null }) {
 
   return (
     <header className="relative bg-brand-charcoal shadow-md border-b-4 border-brand-brick sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-        <div className="flex justify-between items-center gap-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-evenly border-[#e7e7e7] bg-[#060509]/50 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="contents">
           <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-0.5">
             <Link href="/" className="col-span-2 grid grid-cols-subgrid items-center gap-x-3">
               <Image

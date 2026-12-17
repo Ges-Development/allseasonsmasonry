@@ -71,12 +71,12 @@ export default async function HomePage() {
               View All →
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-6 rounded-[28px] border-[9px] bg-[#130505] p-[19px] sm:grid-cols-2 lg:grid-cols-3">
             {featuredServices.map((service) => (
               <ServiceCard key={service.id} service={service} />
             ))}
             {!featuredServices.length ? (
-              <p className="text-brand-charcoal-light col-span-full">
+              <p className="col-span-full text-brand-stone">
                 Services will appear here once content is loaded into Payload.
               </p>
             ) : null}
