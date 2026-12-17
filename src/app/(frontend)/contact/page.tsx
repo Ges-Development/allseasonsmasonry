@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getServices, getSiteSettings, serviceAreaNames } from '@/lib/cms';
 import { ContactForm } from '@/components/ContactForm';
 import { PageHero } from '@/components/PageHero';
-import { formatPhoneDisplay, phoneHref } from '@/lib/format';
+import { formatAddress, formatPhoneDisplay, phoneHref } from '@/lib/format';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
@@ -14,6 +14,8 @@ export default async function ContactPage() {
   const areas = serviceAreaNames(settings);
   const phone = formatPhoneDisplay(settings?.phone);
   const tel = phoneHref(settings?.phone);
+  const email = settings?.email?.trim();
+  const address = formatAddress(settings?.address);
 
   return (
     <div>
@@ -36,7 +38,19 @@ export default async function ContactPage() {
                     </a>
                   </li>
                 ) : null}
-                <li className="text-brand-charcoal-light">Email coming soon</li>
+                {email ? (
+                  <li>
+                    <span className="font-semibold text-brand-charcoal">Email:</span>{' '}
+                    <a className="text-brand-charcoal-light hover:text-brand-brick" href={`mailto:${email}`}>
+                      {email}
+                    </a>
+                  </li>
+                ) : null}
+                {address ? (
+                  <li>
+                    <span className="font-semibold text-brand-charcoal">Address:</span> {address}
+                  </li>
+                ) : null}
               </ul>
             </div>
             <div>

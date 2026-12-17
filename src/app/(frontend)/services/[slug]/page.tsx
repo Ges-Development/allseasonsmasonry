@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getServiceBySlug, getServices } from '@/lib/cms';
 import { mediaAlt, mediaUrl } from '@/lib/media';
+import { pageSocialMetadata } from '@/lib/seo';
 import { RichText } from '@/components/RichText';
 import { CtaBand } from '@/components/CtaBand';
 import type { Media } from '@/payload-types';
@@ -18,9 +19,17 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) return {};
+  const title = service.seo?.title || service.title;
+  const description = service.seo?.description || service.summary || undefined;
   return {
-    title: service.seo?.title || service.title,
-    description: service.seo?.description || service.summary || undefined,
+    title,
+    description,
+    ...pageSocialMetadata({
+      title,
+      description,
+      image: service.seo?.image,
+      fallbackImage: service.heroImage,
+    }),
   };
 }
 

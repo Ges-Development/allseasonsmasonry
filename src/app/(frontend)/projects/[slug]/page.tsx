@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getProjectBySlug, getProjects } from '@/lib/cms';
 import { mediaAlt, mediaUrl } from '@/lib/media';
+import { pageSocialMetadata } from '@/lib/seo';
 import { CtaBand } from '@/components/CtaBand';
 import type { Media } from '@/payload-types';
 
@@ -17,7 +18,18 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) return {};
-  return { title: project.title, description: project.description || undefined };
+  const title = project.title;
+  const description = project.description || undefined;
+  const shareImage = project.images?.find((row) => typeof row.image === 'object')?.image;
+  return {
+    title,
+    description,
+    ...pageSocialMetadata({
+      title,
+      description,
+      image: shareImage,
+    }),
+  };
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
@@ -28,6 +40,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const gallery = (project.images || [])
     .map((row) => (typeof row.image === 'object' ? (row.image as Media) : null))
     .filter(Boolean) as Media[];
+  const heroUrl = mediaUrl(gallery[0]);
 
   return (
     <article>
@@ -48,10 +61,10 @@ export default async function ProjectDetailPage({ params }: Props) {
           {project.description ? <p className="text-gray-300 mt-4 text-lg">{project.description}</p> : null}
         </div>
       </section>
-      {gallery[0] ? (
+      {heroUrl ? (
         <div className="relative w-full h-[280px] bg-brand-stone">
           <Image
-            src={mediaUrl(gallery[0])!}
+            src={heroUrl}
             alt={mediaAlt(gallery[0], project.title)}
             fill
             sizes="(max-width: 768px) 100vw, 100vw"

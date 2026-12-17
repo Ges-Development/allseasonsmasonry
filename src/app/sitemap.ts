@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { siteUrl } from '@/lib/brand';
 import { getPosts, getProjects, getServices } from '@/lib/cms';
 
-const base = process.env.NEXT_PUBLIC_SITE_URL || 'https://allseasonsmasonry.com';
+const base = siteUrl;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [services, projects, posts] = await Promise.all([getServices(), getProjects(), getPosts()]);

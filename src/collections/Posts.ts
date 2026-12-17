@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload';
-import { anyone, isAdmin } from '@/access';
+import { isAdmin, publishedOrLoggedIn } from '@/access';
 import { seoField } from '@/fields/seo';
 import { slugField } from './fields/slug';
 import { revalidateOnChange } from './hooks/revalidate';
@@ -12,7 +12,7 @@ export const Posts: CollectionConfig = {
       defaultColumns: ['title', 'published', 'category', 'publishedAt', 'updatedAt'],
     },
     access: {
-      read: anyone,
+      read: publishedOrLoggedIn,
       create: isAdmin,
       update: isAdmin,
       delete: isAdmin,

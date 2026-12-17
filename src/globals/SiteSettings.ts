@@ -58,7 +58,7 @@ export const SiteSettings: GlobalConfig = {
       type: 'richText',
       admin: {
         description:
-          'Trust copy referencing the established reputation via Concrete Brick and Construction LLC',
+          'Trust copy referencing the established reputation via Brick and Concrete Construction LLC',
       },
     },
     { name: 'logo', type: 'upload', relationTo: 'media' },

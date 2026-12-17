@@ -6,7 +6,7 @@ function revalidate(paths: string[]) {
     try {
       revalidatePath(path);
     } catch {
-      return;
+      // Keep going so a single path does not skip the sitemap.
     }
   }
 }

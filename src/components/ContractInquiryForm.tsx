@@ -11,23 +11,35 @@ export function ContractInquiryForm({
 }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
+  const [error, setError] = useState('');
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus('loading');
+    setError('');
     const form = new FormData(e.currentTarget);
     const body = Object.fromEntries(form.entries());
-    const res = await fetch('/api/contract-inquiries', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...body, contract: contractId }),
-    });
-    if (!res.ok) {
+    if (!String(body.email || '').trim() && !String(body.phone || '').trim()) {
       setStatus('error');
+      setError('Email or phone is required');
       return;
     }
-    setStatus('ok');
-    e.currentTarget.reset();
+    setStatus('loading');
+    try {
+      const res = await fetch('/api/contract-inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...body, contract: contractId }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || 'Could not send inquiry');
+      }
+      setStatus('ok');
+      e.currentTarget.reset();
+    } catch (err) {
+      setStatus('error');
+      setError(err instanceof Error ? err.message : 'Could not send inquiry. Try again.');
+    }
   }
 
   if (!open) {
@@ -57,7 +69,7 @@ export function ContractInquiryForm({
         {status === 'loading' ? 'Sending…' : 'Submit Inquiry'}
       </button>
       {status === 'ok' ? <p className="text-green-700 text-sm">Inquiry sent. We&apos;ll follow up soon.</p> : null}
-      {status === 'error' ? <p className="text-red-700 text-sm">Could not send inquiry. Try again.</p> : null}
+      {status === 'error' ? <p className="text-red-700 text-sm">{error || 'Could not send inquiry. Try again.'}</p> : null}
     </form>
   );
 }
